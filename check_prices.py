@@ -1,31 +1,27 @@
-# 1. Import pandas and Path (from pathlib)
+# 1. Import pandas and Path
 import pandas as pd
 from pathlib import Path
 
-# 2. Store the path to data/Standard_Bank.csv
-file_path =  Path('data/Standard_Bank.csv')
+# 2. Store the path to the data folder
+path = Path('data')
 
-# 3. Load the CSV, using Date as the index and reading it as dates
-data = pd.read_csv(file_path,
-                   index_col='Date',
-                   parse_dates=True)
+# 3. Create a variable for the first bank's dates, starting as None
+first_dates = None
+last_dates = None
 
-# 4. Add a Close_Rand column (cents to rand)
-data['Close_Rand'] = data['Close'] / 100
+# 4. Loop through every CSV file in the folder:
+#       a. Load the file, with Date as the index
+#       b. Count the missing values and the bad rows
+#       c. Print the bank name, rows, missing values and bad rows
+#       d. Compare its dates with the first bank's dates
+for file in path.glob('*.csv'):
+    data = pd.read_csv(file, index_col='Date', parse_dates=True)
+    missing_values = data.isna().sum().sum()
 
-# 5. Print the number of rows, and the first and last dates
-print(f'Number of rows: {len(data)}')
-print(f'First date: {data.index.min()}')
-print(f'Last date: {data.index.max()}')
+    bad_rows = data[(data['Close'] < data['Low']) | (data['Close'] > data['High'])]
+    print(f'{file.stem}: with {len(data)} rows and {missing_values} missing values\n\nThese are bad rows for  {file.stem}:\n{bad_rows}')
 
-# 6. Print the number of missing values in each column
-print(f'Total missing values:\n{data.isna().sum()}')
-
-# 7. Find the rows where Close is below Low or above High
-bad_rows = data[(data['Close'] < data['Low']) | (data['Close'] > data['High'])]
-
-
-# 8. Print how many there are, then show them
-print(f'Total of bad rows: {len(bad_rows)}')
-print('Bad rows:')
-print(bad_rows)
+    if first_dates is None:
+        first_dates = data.index
+    elif not data.index.equals(first_dates):
+        print(f'{file.stem} has different times')
