@@ -1,0 +1,51 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="arch" />
+          <option value="arviz" />
+          <option value="basemap" />
+          <option value="copulae" />
+          <option value="copulas" />
+          <option value="costcla" />
+          <option value="ctgan" />
+          <option value="decorator" />
+          <option value="gap" />
+          <option value="gap-stat" />
+          <option value="graphviz" />
+          <option value="hmmlearn" />
+          <option value="keras" />
+          <option value="missingno" />
+          <option value="mpl-toolkits.clifford" />
+          <option value="numpy" />
+          <option value="numpy-financial" />
+          <option value="pandas" />
+          <option value="pandas-datareader" />
+          <option value="plotly" />
+          <option value="pmdarima" />
+          <option value="portfoliolab" />
+          <option value="py4j" />
+          <option value="pyensae" />
+          <option value="pymc3" />
+          <option value="pyportfolioopt" />
+          <option value="python-dateutil" />
+          <option value="Quandl" />
+          <option value="quantecon" />
+          <option value="scikit-image" />
+          <option value="scikit-learn" />
+          <option value="scipy" />
+          <option value="sklearn-som" />
+          <option value="table-evaluator" />
+          <option value="tables" />
+          <option value="tensorboard" />
+          <option value="tensorflow" />
+          <option value="xgboost" />
+          <option value="yellowbrick" />
+          <option value="yfinance" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
